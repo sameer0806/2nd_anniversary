@@ -29,7 +29,7 @@ const passwordMatches = (attempt) =>
   crypto.timingSafeEqual(sha(attempt.trim().toLowerCase()), sha(LETTER_PASSWORD.trim().toLowerCase()));
 
 const app = express();
-app.set('trust proxy', 1); // correct client IPs behind Render/Railway/Fly proxies
+app.set('trust proxy', Number(process.env.TRUST_PROXY || 1));
 app.disable('x-powered-by');
 app.use(
   helmet({
